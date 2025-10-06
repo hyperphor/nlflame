@@ -1,0 +1,104 @@
+(ns hyperphor.nlflame.components.qbox
+  (:require [re-frame.core :as rf]
+            [com.hyperphor.way.form :as form]
+            [com.hyperphor.way.web-utils :as wu]
+            [com.hyperphor.way.api :as api]
+            [org.candelbio.multitool.core :as u]
+            [com.hyperphor.way.draggable :as d]
+            )
+  )
+
+;;; A generic UI component for NL queries with examples.
+;;; TODO examples should be optional 
+;;; TODO incorporate error handling (which logically should not be a separate card)
+(defn base-ui
+  [id & {:keys [examples button-label] :or {button-label "Go!"}}]
+  (let [query  @(rf/subscribe [:form-field-value [id :query-text]])]
+
+  [:div
+   (wu/select-widget
+    (u/keyword-conc id :example)
+    nil
+    #(rf/dispatch [:qbox-recall-example id %])
+    (map :nl examples)
+    "Choose an example or type a query"
+    false
+    {:width "680px" :padding "5px"}
+    )
+   [:div.vstack.m-3
+    [form/form-field {:type :textarea
+                      :path [id :query-text]
+                      :style {:width 600
+                              :padding "5px"
+                              :margin-right "5px"
+                              :font-family "sans-serif"
+                              }
+                      }]
+   [:div.hstack.m-3
+    [:button.btn.btn-primary
+     {:on-click #(rf/dispatch [:qbox-query id query])
+      :style {:margin-right "3px"}} button-label]
+    (when @(rf/subscribe [:qbox-spin? id])
+      [wu/spinner 2])]]]))
+
+(defn draggable-ui
+  [& args]
+  [d/draggable-widget
+   {:id (first args)                          ;TODO
+    :title "NL Query"                   ;TODO
+    :content [apply base-ui args]
+    :initial-x 500
+    :initial-y 350
+    :width "350px"}]
+  )
+
+(rf/reg-event-db
+ :qbox-query
+ (fn [db [_ id query-text]]
+   (api/ajax-get "/api/qbox/query" {:params {:id id :query query-text}
+                                    :handler (fn [response] (rf/dispatch [:qbox-query-response id response]))})
+   (assoc-in db [:qbox id :spin?] true)))
+
+(rf/reg-sub
+ :qbox-results
+ (fn [db [_ id]]
+   (get-in db [:qbox id :response])))
+
+(rf/reg-sub
+ :qbox-spin?
+ (fn [db [_ id]]
+   (get-in db [:qbox id :spin?])))
+
+
+(rf/reg-event-db
+ :qbox-recall-example
+ (fn [db [_ id text]] 
+   (-> db
+       (assoc-in [:form id :query-text] text)
+       )))
+
+(rf/reg-event-db
+ :qbox-query-response
+ (fn [db [_ id response]]
+   ;; TODO!
+   #_
+   (when (:error response)
+     (rf/dispatch [:open-card :nlq :error]))
+   (-> db
+       (assoc-in [:qbox id :spin?] false)
+       (assoc-in [:qbox id :response] response)
+       ;; Put datalog query into form so it can be edited
+       ;; TODO
+       #_                               
+       (assoc-in [:form :qgen :datalog]
+                 (with-out-str (pprint/pprint (:query response)))))))
+
+(rf/reg-sub
+ :qbox-response
+ (fn [db [_ id]]
+   (get-in db [:qbox id :response])))
+
+(rf/reg-sub
+ :qbox-results
+ (fn [db [_ id]]
+   (get-in db [:qbox id :response :results])))

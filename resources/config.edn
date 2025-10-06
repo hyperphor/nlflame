@@ -1,0 +1,8 @@
+;;; Way config
+{:app-title "NLFlame Query UI"
+ :app-main "hyperphor.nlflame.core.init" ; the static pages define their own entry points, this is for x stuff
+ :colophon  ["Copyright © " [:a {:href "https://hyperphor.com" :style "color: white;"} "Hyperphor"] " 2025-"] 
+ :heroku {:force-ssl true}
+ :dev-mode true
+; :css ["/css/nlflame.css"]
+ }

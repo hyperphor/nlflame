@@ -48,9 +48,9 @@
    {:id (first args)                          ;TODO
     :title "NL Query"                   ;TODO
     :content [apply base-ui args]
-    :initial-x 500
-    :initial-y 350
-    :width "350px"}]
+    ;; :initial-x 500
+    ;; :initial-y 350
+    :width "450px"}]
   )
 
 (rf/reg-event-db
@@ -80,12 +80,13 @@
 
 (rf/reg-event-db
  :qbox-query-response
- (fn [db [_ id response]]
+ (fn [db [_ id [datomic markdown]]]
    ;; TODO!
    #_
    (when (:error response)
      (rf/dispatch [:open-card :nlq :error]))
-   (rf/dispatch [:set-pin id :datomic response])
+   (rf/dispatch [:set-pin id :datomic datomic])
+   (rf/dispatch [:set-pin id :markdown markdown])
    (-> db
        (assoc-in [:qbox id :spin?] false)
        #_ (assoc-in [:qbox id :response] response)

@@ -14,9 +14,10 @@
       (when value
         [:pre.m-3
          (with-out-str (pprint/pprint value))])
-      :initial-x 500
-      :initial-y 350
-      :width "250px"}]))
+      ; :initial-x 500
+      ; :initial-y 350
+      :width "450px"
+      :height "500px"}]))
 
 
 

@@ -5,8 +5,8 @@
             ))
 
 (defn view
-  [id sub]
-  (let [value @(rf/subscribe sub)]
+  [id]
+  (let [value @(rf/subscribe [:pin id :in])]
     [d/draggable-widget
      {:id "code"
       :title "Generated Code"
@@ -19,11 +19,7 @@
       :width "250px"}]))
 
 
-(rf/reg-sub
- :code-test
- (fn [_ _]
-   {:this {:is "a test"}
-    :dontcha :know}))
+
 
 
 

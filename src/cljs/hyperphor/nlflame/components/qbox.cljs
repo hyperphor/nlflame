@@ -5,6 +5,7 @@
             [com.hyperphor.way.api :as api]
             [org.candelbio.multitool.core :as u]
             [com.hyperphor.way.draggable :as d]
+            hyperphor.nlflame.pins
             )
   )
 
@@ -84,9 +85,10 @@
    #_
    (when (:error response)
      (rf/dispatch [:open-card :nlq :error]))
+   (rf/dispatch [:set-pin id :datomic response])
    (-> db
        (assoc-in [:qbox id :spin?] false)
-       (assoc-in [:qbox id :response] response)
+       #_ (assoc-in [:qbox id :response] response)
        ;; Put datalog query into form so it can be edited
        ;; TODO
        #_                               

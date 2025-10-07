@@ -2,7 +2,8 @@
   (:require
    [hyperphor.nlflame.components.nlquery :as nlq]
    [hyperphor.nlflame.components.qbox :as qbox]
-      [hyperphor.nlflame.components.code :as code]
+   [hyperphor.nlflame.components.code :as code]
+   [hyperphor.nlflame.pins :as p]
    ))
 
 (defn ui
@@ -11,5 +12,6 @@
    #_ [nlq/view]
    [qbox/draggable-ui :foo]
    [code/view :bar [:code-test]]
+   (p/wire :foo :datomic :bar :in)
    ]
   )

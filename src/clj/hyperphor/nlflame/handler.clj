@@ -19,19 +19,19 @@
     :qgen (nlq/endpoint query)
     :vizq (visgen/viz-endpoint query)))
 
-#_
+;;; query I guess could be a string or a map
+(defmulti exec (fn [type id query] (keyword type)))
+
+(defmethod exec :default
+  [type id query]
+  (throw (ex-info "No handler" {:id id :type type :query query})))
+
 (defroutes api-routes
   ;; Could maybe be done under data, but seems kind of different
   (context "/api" []
-    (context "/qbox" []
-      (GET "/query" [id query] (wh/content-response (qbox-endpoint id query))))
-    ;; TODO soon to be OBSO
-    (GET "/nlquery" [query] (wh/content-response (nlq/endpoint query)))
-    (GET "/nlrequery" [datalog] (wh/content-response (nlq/requery-endpoint datalog)))
-    (GET "/nlviz" [query] (wh/content-response (visgen/viz-endpoint query)))))
-
-(defroutes api-routes
-  )
+    (GET "/exec" [type id query]
+      (wh/content-response
+       (exec (keyword type) (keyword id) query)))))
 
 (defn app
   []

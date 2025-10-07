@@ -55,8 +55,8 @@
 (rf/reg-event-db
  :qbox-query
  (fn [db [_ id query-text]]
-   (api/ajax-get "/api/qbox/query" {:params {:id id :query query-text}
-                                    :handler (fn [response] (rf/dispatch [:qbox-query-response id response]))})
+   (api/ajax-get "/api/exec" {:params {:type :qbox :id id :query query-text}
+                              :handler (fn [response] (rf/dispatch [:qbox-query-response id response]))})
    (assoc-in db [:qbox id :spin?] true)))
 
 (rf/reg-sub

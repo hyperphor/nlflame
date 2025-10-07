@@ -5,9 +5,9 @@
             :url "https://www.eclipse.org/legal/epl-2.0/"}
   :dependencies [[org.clojure/clojure "1.12.2"]
                  [org.candelbio/multitool "0.1.12"]
-                 [com.hyperphor/way "0.1.19"]
-                 [cheshire "5.13.0"]    ;fixes json parsing in http client
-                 [org.candelbio/alzabo "1.2.1" :exclusions [hiccup]]
+                 [com.hyperphor/way "0.1.20"]
+
+                 [org.candelbio/alzabo "1.2.2" :exclusions [hiccup]]
 
                  ;; frontend
                  ;; See packge.json for the real ones
@@ -19,7 +19,7 @@
 
 
                  ]
-  :main ^:skip-aot nlflame.core
+  :main ^:skip-aot hyperphor.nlflame.core
   :source-paths ["src/cljc" "src/clj" "src/cljs"] 
   :target-path "target/%s"
   :profiles {:uberjar {:aot :all

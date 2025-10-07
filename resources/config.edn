@@ -5,4 +5,11 @@
  :heroku {:force-ssl true}
  :dev-mode true
 ; :css ["/css/nlflame.css"]
+
+
+ ;; NLFlame config
+ :schema "/opt/mt/repos/hyperphor/alzabo/resources/jazz-schema.edn" ;TODO resource or file
+ :examples nil 
+ :source nil
+
  }

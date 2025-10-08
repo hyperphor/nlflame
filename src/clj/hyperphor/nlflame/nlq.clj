@@ -36,7 +36,7 @@
         :messages [{:role :system :content "you are a computational cancer biolologist and graph ontologist. "}
                    {:role :user :content (str "Please translate this query to Datomic. include the datomic code in a code block. Just the query itself, in map syntax, not the call or arguments. The query should return entities: " nl)}
                    #_ {:role :user :content (str "Sample queries: " (filter :datomic examples/examples))}
-                   {:role :system :content (str "Use this datomic schema: " (s/datomic-schema))}
+                   {:role :system :content (str "Use this datomic schema: " (print-str @s/datomic-schema))}
                    ]
         :stream false})
       (get-in [:choices 0 :message :content])

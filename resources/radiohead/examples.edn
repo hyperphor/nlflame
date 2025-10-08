@@ -1,0 +1,225 @@
+[
+
+ ;; These queries are intended to assuage those with fear of graph databases
+ {:nl "Show full subject table"
+  :datomic '{:find [?entity]
+             :where [[?entity :subject/id _]]}
+  :prompt? false
+  }
+ {:nl "Show full sample table"
+  :datomic '{:find [?entity]
+             :where [[?entity :sample/id _]]}
+  :prompt? false
+  }
+
+ ;; Relies on/tests ability to display wtring-valued results
+ {:nl "What sites are involved in this study?"
+  :datomic {:find [?site], :where [[?subject :subject/site ?site]]}
+  }
+
+ ;; TODO would like to include coonts, Datomic can do that, but result mech isn't general enoug
+ {:nl "What cancer types are included in this study?"
+  }
+
+ {:nl "What therapies are included in this study?"
+  }
+
+ ;; TODO more canned queriees, but maybe not full "tables"
+
+ {:nl "Please find all samples from Asian patients"
+  :datomic {:find [?sample]
+            :where [[?sample :sample/subject ?sub]
+                    [?sub :subject/race :subject-race-enum/asian]]}}
+
+ {:nl "Show me all subjects who have a pretreatment pbmc sample"
+  :datomic {:find [?subject]
+            :where [[?sample :sample/subject ?subject]
+                    [?sample :sample/material :sample-material-enum/pbmc]]}}
+
+
+ {:nl "Please help me find all patients from Pretreatment timepoints with RNAseq data"
+  :datomic {:find [?subject]
+            :where [[?sample :sample/subject ?subject] 
+                    [?sample :sample/timepoint :timepoint/pre-treatment]
+                    ;; getting rid of datums for now
+                    #_ [?datum :datum/sample ?sample]
+                    #_                        [?d :datum/assay-type :assay-type/RNA-seq]
+                    [?rnaseq :transcript-measurement/sample ?sample]
+                    ]}
+  }
+
+ ;; Not sure how to do this one in new world. Could look for any measurements on sample, or files
+ #_
+ {:nl "What data do we have from all lung cancer (NSCLC and Small Cell Lung Cancer)"
+  :datomic {:find [?data]
+            :where [[?sample :sample/subject ?subject]
+                    [?data :datum/sample ?sample]
+                                        ;note: might need real disease ontology
+                    (or [?subject :subject/cancer :subject-cancer-enum/small-cell-lung-cancer]
+                        [?subject :subject/cancer :subject-cancer-enum/nonsmall-cell-lung-cancer])
+                    ]}}
+
+;;; Actually filtering on or understanding data files
+;;; A cell-tyope ontology might be needed. 
+;;; x50 == cytof so I actually have this data, but 
+ {:nl "In patients with Melanoma, what average proportion of B cells did they have in their blood (based on flow cytometry data, analyzed data 1)"
+  ;; not sure TODO
+  }
+
+;;;  (analyzed table 1, one specific measure),  (could be multiple measures from table 2**)
+ {:nl "I am interested in finding all the raw data from patients who had only PD-1+CTLA4 treatment whose flow cytometry profile suggests that they had more memory T cells but their RNAseq data (analyzed table 2) suggests that they also had myeloid suppressor cells"
+  
+  }
+
+;;; Cell table
+
+;;; Based on UMAP, cell table
+ #_
+ {:nl "all files from patients who have cells in a specific cluster"
+  }
+
+ #_
+ {:nl "give me all files from patients who have cells that have gene values above X value/percentile"
+  }
+
+;;; even
+ #_
+ {:nl "What are the bulk RNAseq values for gene X in patients who have cells in Y cell cluster"}
+
+ ;; Mt
+ #_
+ {:nl "Find samples from patients over the age of 50 with melanoma"}
+
+
+ ;; Will only show one, even if there are others with the same age
+ ;; It's maybe possible to do better with a subquery, but that's getting too fancy
+ {:nl "show the oldest female patient"
+  :datomic
+  {:find [?subject],
+   :where
+   [[?subject :subject/sex :subject-sex-enum/female]
+    [?subject :subject/age ?age]]
+   :order-by [:subject/age :desc]
+   :limit 1
+   }
+  }
+ 
+ {:nl "show patients that had a pancreatitis or stomatitis adverse event"
+  :datomic {:find [?e],
+            :where
+            [(or [?e :subject/irAE-pancreatitis true]
+                 [?e :subject/irAE-stomatitis true])]}
+
+  }
+ {:nl "show male patients over age 70 with severe iraes"} ;has been known to fail
+ {:nl "show female patients with stage 3 melanoma"}
+
+ ;; This had an initial incorrect query (bad (or)"
+ ;; Note this shows some semantic understanding of disease categories
+ {:nl "show male patients over age 70 with skin cancer"
+  :datomic
+  {:find [?subject],
+   :where
+   [[?subject :subject/sex :subject-sex-enum/male]
+    [?subject :subject/age ?age]
+    [(> ?age 70)]
+    (or
+     [?subject
+      :subject/meddra-disease-preferred-name
+      :subject-meddra-disease-preferred-name-enum/malignant-melanoma]
+     [?subject
+      :subject/meddra-disease-preferred-name
+      :subject-meddra-disease-preferred-name-enum/non-melanoma-skin-cancer])]}}
+
+ ;; Can you spot the subtle difference in the incorrect one? Took me awhile!
+ {:nl "show female subjects with stage 3 lung cancer"
+  :datomic {:find [?subject],
+            :where
+            [[?subject :subject/sex :subject-sex-enum/female]
+             [?subject :subject/stage :subject-stage-enum/iii]
+             (or
+              [?subject
+               :subject/cancer
+               :subject-cancer-enum/non-small-cell-lung-cancer-nsclc]
+              [?subject
+               :subject/cancer 
+               :subject-cancer-enum/small-cell-lung-cancer])]}
+  :incorrect {:find [?subject],
+              :where
+              [[?subject :subject/sex :subject-sex-enum/female]
+               [?subject :subject/stage :subject-stage-enum/iii]
+               [(or
+                 [?subject
+                  :subject/cancer
+                  :subject-cancer-enum/non-small-cell-lung-cancer-nsclc]
+                 [?subject
+                  :subject/cancer 
+                  :subject-cancer-enum/small-cell-lung-cancer])]]}}
+
+ {:nl "what pretreatment samples do we have from stage iv male patients"}
+
+ ;; Interesting error. It means, maybe I am being too clever with this "datum" object which is
+ ;; not intuitive to people OR LLMs. 
+ #_
+ {:nl "Show patients with x50 data in a pretreatment sample"
+  :datomic {:find [?subject],
+            :where
+            [[?sample :sample/subject ?subject]
+             [?sample :sample/timepoint :timepoint/pre-treatment]
+             [?x50 :x50-measurement/datum ?datum]
+             [?datum :datum/sample ?sample]]}
+  :incorrect {:find [?subject],
+              :where
+              [[?sample :sample/subject ?subject]
+               [?sample :sample/timepoint :timepoint/pre-treatment]
+               [?x50 :x50-measurement/datum ?sample]]}
+  }
+ 
+ ;; Note: this binds but doesn't use ?cancer, but it means the field gets displayed visibly 
+ ;; Also: this example wasn't very necessary
+ {:nl "show male patients under age 60 with a on-treatment sample, include the cancer diagnosis"
+  :datomic
+  {:find [?subject],
+   :where
+   [[?subject :subject/sex :subject-sex-enum/male]
+    [?subject :subject/age ?age]
+    [(< ?age 60)]
+    [?sample :sample/subject ?subject]
+    [?sample :sample/timepoint :timepoint/on-treatment]
+    [?subject :subject/cancer ?cancer]]}
+  }
+ 
+ ;; Hm maybe we want datum/assay obejcts after all?
+ #_
+ {:nl "find whole exome sequencing data files from asian patients"
+  :datomic {:find [?datum],
+            :where
+            [[?subject :subject/race :subject-race-enum/asian]
+             [?sample :sample/subject ?subject]
+             [?datum :datum/sample ?sample]
+             [?datum :datum/assay-type :assay-type/WES]]}
+  }
+
+ {:nl "show patients with more that 2 iraes, sorted by irae count (highest first)}"
+  :datomic {:find [?patient],
+            :where
+            [[?patient :subject/irae-n ?iraeCount] 
+             [(> ?iraeCount 2)]]
+            :order-by [:subject/irae-n :desc]}
+  }
+
+ {:nl "show patients with a pretreatment GRHL1 count higher than 2000"
+  :datomic {:find [?subject],
+            :where
+            [[?sample :sample/subject ?subject]
+             [?sample :sample/timepoint :timepoint/pre-treatment]
+             [?measure :transcript-measurement/sample ?sample]
+             [?measure :transcript-measurement/gene "GRHL1"]
+             [?measure :transcript-measurement/value ?count]
+             [(> ?count 2000.0)]]
+            }
+  }
+
+
+
+ ]

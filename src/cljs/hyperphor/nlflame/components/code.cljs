@@ -7,7 +7,8 @@
 (defn view
   [id]                                  ;TODO args
   (let [value @(rf/subscribe [:pin id :in])]
-    (when value (rf/dispatch [:set-pin id :out :value])) ;TODO eventually allow editing, so out may be different
+    (when value
+      (rf/dispatch [:set-pin id :out value])) ;TODO eventually allow editing, so out may be different
     [d/draggable-widget
      {:id "code"
       :title "Generated Code"

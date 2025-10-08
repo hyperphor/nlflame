@@ -28,10 +28,18 @@
 
 (rf/reg-event-db
  :kb-query
- (fn [db [_ id query-text]]
+ (fn [db [_ id query-datomic]]
    (api/ajax-get
     "/api/exec"
-    {:params {:type :kb :id id :query query-text}
-     :handler (fn [response] (rf/dispatch [:kb id response]))})
+    {:params {:type :kb :id id :query (str query-datomic)} ;TODO use transit
+     :handler (fn [response] (rf/dispatch [:kb-response id response]))})
    #_(assoc-in db [:qbox id :spin?] true)
    db))
+
+(rf/reg-event-db
+ :kb-response
+ (fn [db [_ id query-results]]
+   (rf/dispatch [:set-pin id :out query-results]) ;TODO no need for event, should be a fn
+   db))
+
+

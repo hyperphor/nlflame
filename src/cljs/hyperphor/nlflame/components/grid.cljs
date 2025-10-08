@@ -1,8 +1,12 @@
 (ns hyperphor.nlflame.components.grid
   (:require [re-frame.core :as rf]
             [com.hyperphor.way.aggrid :as ag]
-            [com.hyperphor.way.draggable :as d]
+            #_ [com.hyperphor.way.draggable :as d]
+            [hyperphor.nlflame.way.draggable :as d]
             ))
+
+;;; TODO needs a way to expand
+
 
 (defmulti display2 (fn [col row] col))
 
@@ -59,7 +63,8 @@
   [results]
   [ag/ag-table 
    results
-   ;; :columns (ds-cols results query)
+   ;; TODO this can be read off a pin. 
+   ;; :columns (ds-cols results query) ;;
    :autosize? true
    :ag-grid-options
    {
@@ -83,16 +88,18 @@
 
 
 (defn view
-  [id]                                  ;TODO args
+  [id & {:keys [] :as args}]
   (let [value @(rf/subscribe [:pin id :in])]
     [d/draggable-widget
-     {:id id
-      :title "Data"
-      :content
-      (when value
-        [:div {:style {:height "400px" :width "100%"}}
-         [grid-view value]
-         ]
-        )
-      :width "450px"
-      :height "500px"}]))
+     (merge
+      {:id id
+       :title "Data"
+       :content
+       (when value
+         [:div {:style {:height "400px" :width "100%"}}
+          [grid-view value]
+          ]
+         )
+       :width "450px"
+       :height "500px"}
+      args)]))

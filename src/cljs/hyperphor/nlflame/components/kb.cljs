@@ -1,6 +1,7 @@
 (ns hyperphor.nlflame.components.kb
   (:require [re-frame.core :as rf]
-            [com.hyperphor.way.draggable :as d]
+            #_[com.hyperphor.way.draggable :as d]
+            [hyperphor.nlflame.way.draggable :as d]
             [com.hyperphor.way.web-utils :as wu]
             [com.hyperphor.way.api :as api]
             ))
@@ -9,10 +10,11 @@
 ;;; query in, dataset out
 
 (defn view
-  [id]                                  ;TODO args
+  [id & {:keys [] :as args}]
   (let [value @(rf/subscribe [:pin id :in])]
     [d/draggable-widget
-     {:id :kb
+     (merge
+      {:id :kb
       :title "Knowledge Base"
       :content
       (when value
@@ -25,7 +27,8 @@
       :width "450px"
       :initial-x 500
       :initial-y 0                      ;TODO not working
-      }]))
+       }
+      args)]))
 
 (rf/reg-event-db
  :kb-query

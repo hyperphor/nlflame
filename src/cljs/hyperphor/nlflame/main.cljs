@@ -11,13 +11,17 @@
 
 (defn ui
   []
-  [:div {:style {:position "relative" :height "100vh" :background "#f8f9fa"}}
+  [:div {:style {; :position "relative"
+                 :height "2000px"
+                 :width "100%"
+                 :position "relative"
+                 :background "#f8f9fa"}}
    #_ [nlq/view]
    [qbox/draggable-ui :nlq]
-   [code/view :code]
-   [md/view :md]
-   [kb/view :kb]
-   [grid/view :grid]
+   [code/view :code :initial-y 300]
+   [md/view :md :initial-y 600]
+   [kb/view :kb :initial-x 500]
+   [grid/view :grid :initial-x 500 :initial-y 250 :width 800]
    (p/wire :nlq :datomic :code :in)
    (p/wire :nlq :markdown :md :in)
    (p/wire :code :out :kb :in)

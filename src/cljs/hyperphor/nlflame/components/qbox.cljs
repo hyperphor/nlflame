@@ -4,7 +4,8 @@
             [com.hyperphor.way.web-utils :as wu]
             [com.hyperphor.way.api :as api]
             [org.candelbio.multitool.core :as u]
-            [com.hyperphor.way.draggable :as d]
+            #_[com.hyperphor.way.draggable :as d]
+            [hyperphor.nlflame.way.draggable :as d]
             hyperphor.nlflame.pins
             )
   )
@@ -43,14 +44,16 @@
       [wu/spinner 2])]]]))
 
 (defn draggable-ui
-  [& args]
+  [id & {:keys [] :as args}]
   [d/draggable-widget
-   {:id (first args)                          ;TODO
-    :title "NL Query"                   ;TODO
-    :content [apply base-ui args]
-    ;; :initial-x 500
-    ;; :initial-y 350
-    :width "450px"}]
+   (merge
+    {:id id
+     :title "NL Query"                   ;TODO
+     :content [apply base-ui id args]
+     ;; :initial-x 500
+     ;; :initial-y 350
+     :width "450px"}
+    args)]
   )
 
 (rf/reg-event-db

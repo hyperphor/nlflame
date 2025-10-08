@@ -5,6 +5,7 @@
             [com.hyperphor.way.api :as api]
             ))
 
+;;; TODO should run automatically on new input
 ;;; query in, dataset out
 
 (defn view

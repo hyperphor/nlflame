@@ -10,7 +10,7 @@
     (when value
       (rf/dispatch [:set-pin id :out value])) ;TODO eventually allow editing, so out may be different
     [d/draggable-widget
-     {:id "code"
+     {:id id
       :title "Generated Code"
       :content
       (when value

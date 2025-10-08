@@ -12,6 +12,11 @@
 (u/def-lazy datomic-schema
   (ad/datomic-schema @schema))
 
+(u/def-lazy datomic-schema-indexed
+  (u/index-by :db/ident @datomic-schema))
+
+
+
 
 
 

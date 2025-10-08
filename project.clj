@@ -8,6 +8,7 @@
                  [com.hyperphor/way "0.1.20"]
 
                  [org.candelbio/alzabo "1.2.2" :exclusions [hiccup]]
+                 [com.datomic/local "1.0.291"]
 
                  ;; frontend
                  ;; See packge.json for the real ones

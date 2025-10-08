@@ -5,6 +5,8 @@
             [ring.util.response :as response]
             #_ [org.parkerici.okc.nlq.generate :as nlq]
             #_ [org.parkerici.okc.nlq.visgen :as visgen]
+            hyperphor.nlflame.nlq
+            hyperphor.nlflame.components.kb
             )
   )
 

@@ -27,6 +27,8 @@
       (datomic/init-client-hosted))
     (datomic/init-client-local)))
 
+
+;;; TODO needs to reset lazy schema vars, possibly other things
 (defn -main
   [& args]
   (let [port (or (first args) "2282")

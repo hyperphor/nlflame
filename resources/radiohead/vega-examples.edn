@@ -1,0 +1,38 @@
+[{:nl "Show a stacked histogram of patients by cancer type, color by race"
+  :vega
+  {:mark {:type "bar", :tooltip {:content "data"}},
+   :encoding
+   {:x {:field "cancer", :type "nominal"},
+    :y {:aggregate "count", :type "quantitative"},
+    :color {:field "race", :type "nominal"}}}}
+ 
+ ;; Claude generated
+ {:nl "Show patient age distribution as a histogram"
+  :vega
+  {:mark {:type "bar", :tooltip {:content "data"}},
+   :encoding
+   {:x {:field "age", :type "quantitative", :bin {:maxbins 15}},
+    :y {:aggregate "count", :type "quantitative"}}}}
+ 
+ {:nl "Show race distribution as a pie chart"
+  :vega
+  {:mark {:type "arc", :tooltip {:content "data"}},
+   :encoding
+   {:theta {:aggregate "count", :type "quantitative"},
+    :color {:field "race", :type "nominal"}}}}
+ 
+ {:nl "Show cancer types by stage as a heatmap"
+  :vega
+  {:mark {:type "rect", :tooltip {:content "data"}},
+   :encoding
+   {:x {:field "cancer", :type "nominal"},
+    :y {:field "stage", :type "nominal"},
+    :color {:aggregate "count", :type "quantitative"}}}}
+ 
+ {:nl "Show age vs stage scatter plot"
+  :vega
+  {:mark {:type "circle", :tooltip {:content "data"}},
+   :encoding
+   {:x {:field "age", :type "quantitative"},
+    :y {:field "stage", :type "ordinal"},
+    :color {:field "cancer", :type "nominal"}}}}]

@@ -14,13 +14,21 @@
   [k]
   (second (re-find #"\|(.*)$" (name k))))
 
+#_
 (defn display-value
   [v]
+  (prn :dv v)
   (cond (string? v) v
-        (:db|ident v) (flattened-name (:db|ident v))
+        ;; (:db|ident v)  (flattened-name (:db|ident v))
+        (:ident v) v
         (vector? v)
-        (flattened-name (:db|ident (first v))) ;TEMP, only works for timepoints
+        (flattened-name (:ident (first v))) ;TEMP, only works for timepoints
         :else (str v)))
+
+;;; TEMP for dev
+(defn display-value
+  [v]
+  (str v))
 
 (defmethod display2 :default
   [col row]

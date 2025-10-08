@@ -43,7 +43,7 @@
        (when @(rf/subscribe [:qbox-spin? id])
          [wu/spinner 2])]]]))
 
-(defn draggable-ui
+(defn view
   [id & {:keys [] :as args}]
   [d/draggable-widget
    (merge

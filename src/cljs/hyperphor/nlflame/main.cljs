@@ -17,11 +17,17 @@
                  :position "relative"
                  :background "#f8f9fa"}}
    #_ [nlq/view]
-   [qbox/draggable-ui :nlq :examples (config/config :examples :datomic)]
+   [qbox/view :nlq :examples (config/config :examples :datomic)]
    [code/view :code :initial-y 300]
    [md/view :md :initial-y 600]
    [kb/view :kb :initial-x 500]
    [grid/view :grid :initial-x 500 :initial-y 250 :width 800]
+
+   [qbox/view :nlv
+    :title "NL Visualization"
+    :examples (config/config :examples :vega)
+    :initial-x 500 :initial-y 800]
+
    (p/wire :nlq :datomic :code :in)
    (p/wire :nlq :markdown :md :in)
    (p/wire :code :out :kb :in)

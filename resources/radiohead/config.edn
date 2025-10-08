@@ -9,7 +9,7 @@
 
  ;; NLFlame config – Radiohead
  :schema "/opt/mt/repos/pici/okc/resources/schema.alz.edn" ;TODO resource or file
- :examples "resources/radiohead/examples.edn" 
+ :examples #include "examples.edn" 
  :source {:datomic
           {:server-type :datomic-local
            :storage-dir "/opt/mt/working/okc/datomic"

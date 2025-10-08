@@ -1,12 +1,12 @@
 (ns hyperphor.nlflame.main
   (:require
-   [hyperphor.nlflame.components.nlquery :as nlq]
    [hyperphor.nlflame.components.qbox :as qbox]
    [hyperphor.nlflame.components.code :as code]
    [hyperphor.nlflame.components.markdown :as md]
    [hyperphor.nlflame.components.grid :as grid]
    [hyperphor.nlflame.components.kb :as kb]
    [hyperphor.nlflame.pins :as p]
+   [com.hyperphor.way.ui.config :as config]
    ))
 
 (defn ui
@@ -17,7 +17,7 @@
                  :position "relative"
                  :background "#f8f9fa"}}
    #_ [nlq/view]
-   [qbox/draggable-ui :nlq]
+   [qbox/draggable-ui :nlq :examples (config/config :examples :datomic)]
    [code/view :code :initial-y 300]
    [md/view :md :initial-y 600]
    [kb/view :kb :initial-x 500]

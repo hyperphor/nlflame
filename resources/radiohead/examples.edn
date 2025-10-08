@@ -1,13 +1,14 @@
-[
+{:datomic
+ [
 
  ;; These queries are intended to assuage those with fear of graph databases
  {:nl "Show full subject table"
-  :datomic '{:find [?entity]
+  :datomic {:find [?entity]
              :where [[?entity :subject/id _]]}
   :prompt? false
   }
  {:nl "Show full sample table"
-  :datomic '{:find [?entity]
+  :datomic {:find [?entity]
              :where [[?entity :sample/id _]]}
   :prompt? false
   }
@@ -222,4 +223,5 @@
 
 
 
- ]
+  ]
+ }

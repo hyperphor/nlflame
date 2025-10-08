@@ -7,6 +7,7 @@
             #_[com.hyperphor.way.draggable :as d]
             [hyperphor.nlflame.way.draggable :as d]
             hyperphor.nlflame.pins
+            [com.hyperphor.way.ui.config :as config]
             )
   )
 
@@ -14,34 +15,33 @@
 ;;; TODO examples should be optional 
 ;;; TODO incorporate error handling (which logically should not be a separate card)
 (defn base-ui
-  [id & {:keys [examples button-label] :or {button-label "Go!"}}]
+  [id {:keys [examples button-label] :or {button-label "Go"} :as args}]
   (let [query  @(rf/subscribe [:form-field-value [id :query-text]])]
-
-  [:div
-   (wu/select-widget
-    (u/keyword-conc id :example)
-    nil
-    #(rf/dispatch [:qbox-recall-example id %])
-    (map :nl examples)
-    "Choose an example or type a query"
-    false
-    {:width "680px" :padding "5px"}
-    )
-   [:div.vstack.m-3
-    [form/form-field {:type :textarea
-                      :path [id :query-text]
-                      :style {:width 600
-                              :padding "5px"
-                              :margin-right "5px"
-                              :font-family "sans-serif"
-                              }
-                      }]
-   [:div.hstack.m-3
-    [:button.btn.btn-primary
-     {:on-click #(rf/dispatch [:qbox-query id query])
-      :style {:margin-right "3px"}} button-label]
-    (when @(rf/subscribe [:qbox-spin? id])
-      [wu/spinner 2])]]]))
+    [:div
+     (wu/select-widget
+      (u/keyword-conc id :example)
+      nil
+      #(rf/dispatch [:qbox-recall-example id %])
+      (map :nl examples)
+      "Choose an example or type a query"
+      false
+      {:width "680px" :padding "5px"}
+      )
+     [:div.vstack.m-3
+      [form/form-field {:type :textarea
+                        :path [id :query-text]
+                        :style {:width 600
+                                :padding "5px"
+                                :margin-right "5px"
+                                :font-family "sans-serif"
+                                }
+                        }]
+      [:div.hstack.m-3
+       [:button.btn.btn-primary
+        {:on-click #(rf/dispatch [:qbox-query id query])
+         :style {:margin-right "3px"}} button-label]
+       (when @(rf/subscribe [:qbox-spin? id])
+         [wu/spinner 2])]]]))
 
 (defn draggable-ui
   [id & {:keys [] :as args}]
@@ -49,9 +49,7 @@
    (merge
     {:id id
      :title "NL Query"                   ;TODO
-     :content [apply base-ui id args]
-     ;; :initial-x 500
-     ;; :initial-y 350
+     :content [base-ui id args]
      :width "450px"}
     args)]
   )

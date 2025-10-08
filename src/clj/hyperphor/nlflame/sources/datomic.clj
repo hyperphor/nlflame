@@ -1,4 +1,4 @@
-(ns hyperphor.nflame.sources.datomic
+(ns hyperphor.nlflame.sources.datomic
   (:require [datomic.client.api :as d]
             [org.candelbio.multitool.core :as u]
             [org.candelbio.multitool.cljcore :as ju]
@@ -19,13 +19,9 @@
             )
   )
 
-(def client (atom nil))
+;;; Prob bad practice
+(u/def-lazy client (d/client (c/config :source :datomic)))
 
-(defn- init-client
-  []
-  (reset! client
-          (d/client (c/config :source :datomic)))
-  )
 
 (defn var-object-valued?
   [var query]

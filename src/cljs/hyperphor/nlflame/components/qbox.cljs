@@ -62,11 +62,6 @@
    (assoc-in db [:qbox id :spin?] true)))
 
 (rf/reg-sub
- :qbox-results
- (fn [db [_ id]]
-   (get-in db [:qbox id :response])))
-
-(rf/reg-sub
  :qbox-spin?
  (fn [db [_ id]]
    (get-in db [:qbox id :spin?])))
@@ -79,29 +74,38 @@
        (assoc-in [:form id :query-text] text)
        )))
 
+;;; TODO differntiate id and type of service
+(defmulti handle-response (fn [id response] id))
+
+(defmethod handle-response :default
+  [id response]
+  (rf/dispatch [:set-pin id :out response]))
+
+(defmethod handle-response :nlq
+  [id [datomic markdown]]
+  (rf/dispatch [:set-pin id :datomic datomic])
+  (rf/dispatch [:set-pin id :markdown markdown]))
+
+;;; TODO methodize
 (rf/reg-event-db
  :qbox-query-response
- (fn [db [_ id [datomic markdown]]]
+ (fn [db [_ id response]]
    ;; TODO!
    #_
    (when (:error response)
      (rf/dispatch [:open-card :nlq :error]))
-   (rf/dispatch [:set-pin id :datomic datomic])
-   (rf/dispatch [:set-pin id :markdown markdown])
+   (handle-response id response)
    (-> db
        (assoc-in [:qbox id :spin?] false)
-       #_ (assoc-in [:qbox id :response] response)
-       ;; Put datalog query into form so it can be edited
-       ;; TODO
-       #_                               
-       (assoc-in [:form :qgen :datalog]
-                 (with-out-str (pprint/pprint (:query response)))))))
+       )))
 
+#_
 (rf/reg-sub
  :qbox-response
  (fn [db [_ id]]
    (get-in db [:qbox id :response])))
 
+#_
 (rf/reg-sub
  :qbox-results
  (fn [db [_ id]]

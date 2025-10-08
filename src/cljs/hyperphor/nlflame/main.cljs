@@ -4,6 +4,7 @@
    [hyperphor.nlflame.components.code :as code]
    [hyperphor.nlflame.components.markdown :as md]
    [hyperphor.nlflame.components.grid :as grid]
+   [hyperphor.nlflame.components.vega :as vega]
    [hyperphor.nlflame.components.kb :as kb]
    [hyperphor.nlflame.pins :as p]
    [com.hyperphor.way.ui.config :as config]
@@ -23,14 +24,19 @@
    [kb/view :kb :initial-x 500]
    [grid/view :grid :initial-x 500 :initial-y 250 :width 800]
 
-   [qbox/view :nlv
-    :title "NL Visualization"
-    :examples (config/config :examples :vega)
-    :initial-x 500 :initial-y 800]
-
    (p/wire :nlq :datomic :code :in)
    (p/wire :nlq :markdown :md :in)
    (p/wire :code :out :kb :in)
    (p/wire :kb :out :grid :in)
+
+   ;; Viz
+
+   [qbox/view :nlv
+    :title "NL Visualization"
+    :examples (config/config :examples :vega)
+    :initial-x 500 :initial-y 800]
+   (vega/view :vega :initial-x 1000 :initial-y 800)
+   (p/wire :kb :out :vega :data)
+   (p/wire :nlv :out :vega :viz-spec)
    ]
   )

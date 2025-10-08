@@ -5,7 +5,12 @@
             [hyperphor.nlflame.handler :as handler]
             [org.candelbio.multitool.cljcore :as ju]
             [taoensso.timbre :as log]
-            [environ.core :as env])
+            [environ.core :as env]
+
+            hyperphor.nlflame.nlq
+            hyperphor.nlflame.components.kb
+
+            )
   (:import [org.apache.commons.codec Charsets]
            [org.apache.commons.codec.binary Base64]))
 

@@ -5,8 +5,6 @@
             [ring.util.response :as response]
             #_ [org.parkerici.okc.nlq.generate :as nlq]
             #_ [org.parkerici.okc.nlq.visgen :as visgen]
-            hyperphor.nlflame.nlq
-            hyperphor.nlflame.components.kb
             )
   )
 
@@ -22,18 +20,18 @@
     :vizq (visgen/viz-endpoint query)))
 
 ;;; query I guess could be a string or a map
-(defmulti exec (fn [type id query] (keyword type)))
+(defmulti exec (fn [id query] id))
 
 (defmethod exec :default
-  [type id query]
-  (throw (ex-info "No handler" {:id id :type type :query query})))
+  [id query]
+  (throw (ex-info "No handler" {:id id  :query query})))
 
 (defroutes api-routes
   ;; Could maybe be done under data, but seems kind of different
   (context "/api" []
-    (GET "/exec" [type id query]
+    (GET "/exec" [id query]
       (wh/content-response
-       (exec (keyword type) (keyword id) query)))))
+       (exec (keyword id) query)))))
 
 (defn app
   []

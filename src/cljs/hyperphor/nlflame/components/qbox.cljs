@@ -86,6 +86,11 @@
   (rf/dispatch [:set-pin id :datomic datomic])
   (rf/dispatch [:set-pin id :markdown markdown]))
 
+(defmethod handle-response :nlv
+  [id [viz-spec markdown]]
+  (rf/dispatch [:set-pin id :viz-spec viz-spec])
+  (rf/dispatch [:set-pin id :markdown markdown]))
+
 ;;; TODO methodize
 (rf/reg-event-db
  :qbox-query-response

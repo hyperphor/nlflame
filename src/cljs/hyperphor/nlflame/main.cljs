@@ -35,7 +35,7 @@
     :title "NL Visualization"
     :examples (config/config :examples :vega)
     :initial-x 500 :initial-y 800]
-   (vega/view :vega :initial-x 1000 :initial-y 800)
+    (vega/view :vega :initial-x 1000 :initial-y 800)
    (p/wire :kb :out :vega :data)
    (p/wire :nlv :viz-spec :vega :viz-spec)
    ]

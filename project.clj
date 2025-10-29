@@ -15,8 +15,7 @@
                  
                  ;; This should get inherited from way, but is necessary for some reason
                  [thheller/shadow-cljs "3.1.8"] ;TODO maybe only in dev profile
-                 [day8.re-frame/tracing "0.6.2"]     ; These were in qay, now not, causing problems, argh
-                 [day8.re-frame/re-frame-10x "1.10.1"]
+
 
 
                  ]

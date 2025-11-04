@@ -11,6 +11,7 @@
             [org.candelbio.alzabo.llm :as llm] ;iffy but why not
             [hyperphor.nlflame.schema :as s]
             [hyperphor.nlflame.handler :as h]
+            [com.hyperphor.way.config :as config]
             ))
 
 
@@ -39,9 +40,13 @@
       (get-in [:choices 0 :message :content])
       extract-clojure))
 
+(u/def-lazy examples-idx
+  (u/index-by :nl (config/config :examples :datomic)))
+
+
 (defn generate-or-canned
   [nl]
-  (if-let [datomic false #_ (get-in examples/examples-idx [nl :datomic])]
+  (if-let [datomic (get-in @examples-idx [nl :datomic])]
     [datomic "canned"]
     (generate nl)))
 

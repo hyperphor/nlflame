@@ -92,7 +92,6 @@
 
   )
 
-
 (defmethod h/exec :nlv
   [id q]
   (viz-endpoint q))

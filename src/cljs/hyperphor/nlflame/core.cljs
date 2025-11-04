@@ -25,10 +25,10 @@
   []
   [:div.p-3 {:style {:width "800px"}}
    [:p
-    "Blah"]
+    "NLFlame is a tool for building natural-language interfaces to graph databases."]
+   [:p "A product of Hyperphor, sponsored by the Parker Institute for Cancer Immunotherapy"]
    [:p
-    [:a {:href "https://github.com/parkerici/okc"} "Source"]]
-
+    [:a {:href "https://github.com/hyperphor/nlflame"} "Source"]]
    ])
 
 (defn schema
@@ -54,9 +54,9 @@
    [tabs/tabs-nav
     :tab
     (array-map
-     :home about
-     :schema schema
      :main main/ui
+     :about about
+     :schema schema
      )
     []]
    ])

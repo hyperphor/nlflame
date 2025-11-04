@@ -2,6 +2,13 @@
 
 An general NL query tool for graph databases, based on Enflame
 
+# Launch
+
+shadow-cljs watch app
+(-main 3829 "radiohead/config.edn")
+(-main 3029 "jazz/config.edn")
+
+
 # Dev mode
 
 ## Client

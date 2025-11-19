@@ -8,7 +8,7 @@
             [clojure.walk :as walk]
             [clojure.pprint :as pprint]
             [clojure.java.io :as io]
-            [org.candelbio.alzabo.llm :as llm] ;iffy but why not
+            [hyperphor.alzabo.llm :as llm] ;iffy but why not
             [hyperphor.nlflame.schema :as s]
             [hyperphor.nlflame.handler :as h]
             [com.hyperphor.way.config :as config]
@@ -47,7 +47,7 @@
 (defn generate-or-canned
   [nl]
   (if-let [datomic (get-in @examples-idx [nl :datomic])]
-    [datomic "canned"]
+    [datomic "from examples"]
     (generate nl)))
 
 (defmethod h/exec :nlq

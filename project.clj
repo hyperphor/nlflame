@@ -4,10 +4,9 @@
   :license {:name "EPL-2.0 OR GPL-2.0-or-later WITH Classpath-exception-2.0"
             :url "https://www.eclipse.org/legal/epl-2.0/"}
   :dependencies [[org.clojure/clojure "1.12.2"]
-                 [org.candelbio/multitool "0.1.12"]
+                 [com.hyperphor/multitool "0.2.1"]
                  [com.hyperphor/way "0.1.20"]
-
-                 [org.candelbio/alzabo "1.2.2" :exclusions [hiccup]]
+                 [com.hyperphor/alzabo "1.3.0" :exclusions [hiccup]]
                  [com.datomic/local "1.0.291"]
 
                  ;; frontend

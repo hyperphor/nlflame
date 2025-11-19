@@ -1,8 +1,8 @@
 (ns hyperphor.nlflame.schema
   (:require [com.hyperphor.way.config :as config]
-            [org.candelbio.alzabo.schema :as s]
-            [org.candelbio.alzabo.datomic :as ad]
-            [org.candelbio.multitool.core :as u]
+            [hyperphor.alzabo.schema :as s]
+            [hyperphor.alzabo.export.datomic :as ad]
+            [hyperphor.multitool.core :as u]
             )
   )
 

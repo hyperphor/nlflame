@@ -12,7 +12,7 @@
             #_ [org.parkerici.okc.bigquery :as bq]
             [clojure.pprint :as pprint]
             [clojure.java.io :as io]
-            [org.candelbio.alzabo.llm :as llm] ;iffy but why not
+            [hyperphor.alzabo.llm :as llm] ;iffy but why not
             [hyperphor.nlflame.schema :as s]
             [hyperphor.nlflame.handler :as h]
             [com.hyperphor.way.config :as c]

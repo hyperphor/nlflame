@@ -1,9 +1,9 @@
 (ns hyperphor.nlflame.components.kb
   (:require [re-frame.core :as rf]
-            #_[com.hyperphor.way.draggable :as d]
+            #_[hyperphor.way.draggable :as d]
             [hyperphor.nlflame.way.draggable :as d]
-            [com.hyperphor.way.web-utils :as wu]
-            [com.hyperphor.way.api :as api]
+            [hyperphor.way.web-utils :as wu]
+            [hyperphor.way.api :as api]
             ))
 
 ;;; TODO should run automatically on new input

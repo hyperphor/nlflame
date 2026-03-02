@@ -1,9 +1,9 @@
 (ns hyperphor.nlflame.core
   (:gen-class)
-  (:require [com.hyperphor.way.server :as server]
-            [com.hyperphor.way.config :as config]
+  (:require [hyperphor.way.server :as server]
+            [hyperphor.way.config :as config]
             [hyperphor.nlflame.handler :as handler]
-            [org.candelbio.multitool.cljcore :as ju]
+            [hyperphor.multitool.cljcore :as ju]
             [taoensso.timbre :as log]
             [environ.core :as env]
             hyperphor.nlflame.nlq

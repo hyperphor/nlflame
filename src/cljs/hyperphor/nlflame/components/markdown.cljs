@@ -1,7 +1,7 @@
 (ns hyperphor.nlflame.components.markdown
   (:require [re-frame.core :as rf]
             [clojure.pprint :as pprint]            
-            #_ [com.hyperphor.way.draggable :as d]
+            #_ [hyperphor.way.draggable :as d]
             [hyperphor.nlflame.way.draggable :as d]
             ["markdown-it" :as MarkdownIt]
             ))

@@ -20,3 +20,7 @@ shadow-cljs watch app
 ## Server
 
 lein run <port>
+
+# Notes
+
+This was trying to generalize the code in okc/nlq, but I got sidetracked and not sure anything here is worth preserving. 

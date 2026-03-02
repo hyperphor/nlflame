@@ -1,6 +1,6 @@
 (ns hyperphor.nlflame.nlq
-  (:require [org.candelbio.multitool.core :as u]
-            [org.candelbio.multitool.cljcore :as ju]
+  (:require [hyperphor.multitool.core :as u]
+            [hyperphor.multitool.cljcore :as ju]
             [environ.core :as env]
             [clojure.data.json :as json]
             [clojure.string :as str]
@@ -11,7 +11,7 @@
             [hyperphor.alzabo.llm :as llm] ;iffy but why not
             [hyperphor.nlflame.schema :as s]
             [hyperphor.nlflame.handler :as h]
-            [com.hyperphor.way.config :as config]
+            [hyperphor.way.config :as config]
             ))
 
 

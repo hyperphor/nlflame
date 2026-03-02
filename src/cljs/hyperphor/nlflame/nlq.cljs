@@ -1,16 +1,16 @@
 (ns org.parkerici.okc.frontend.nlq
   (:require [re-frame.core :as rf]
             #_ [org.parkerici.okc.frontend.nlq-viz :as nlqv]
-            [com.hyperphor.way.form :as form]
-            [com.hyperphor.way.cards :as cards]
+            [hyperphor.way.form :as form]
+            [hyperphor.way.cards :as cards]
             #_ [org.parkerici.okc.nlq.examples :as examples]
-            [com.hyperphor.way.aggrid :as ag]
-            [com.hyperphor.way.web-utils :as wu]
-            [com.hyperphor.way.api :as api]
-            [com.hyperphor.way.markdown :as md]
+            [hyperphor.way.aggrid :as ag]
+            [hyperphor.way.web-utils :as wu]
+            [hyperphor.way.api :as api]
+            [hyperphor.way.markdown :as md]
             [clojure.pprint :as pprint]
             [clojure.string :as str]
-            [org.candelbio.multitool.core :as u]
+            [hyperphor.multitool.core :as u]
             [org.parkerici.okc.frontend.qbox :as qbox]
          )
   )

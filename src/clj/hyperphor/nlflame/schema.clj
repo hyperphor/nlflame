@@ -1,5 +1,5 @@
 (ns hyperphor.nlflame.schema
-  (:require [com.hyperphor.way.config :as config]
+  (:require [hyperphor.way.config :as config]
             [hyperphor.alzabo.schema :as s]
             [hyperphor.alzabo.export.datomic :as ad]
             [hyperphor.multitool.core :as u]

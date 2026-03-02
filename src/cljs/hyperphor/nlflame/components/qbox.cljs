@@ -1,13 +1,13 @@
 (ns hyperphor.nlflame.components.qbox
   (:require [re-frame.core :as rf]
-            [com.hyperphor.way.form :as form]
-            [com.hyperphor.way.web-utils :as wu]
-            [com.hyperphor.way.api :as api]
-            [org.candelbio.multitool.core :as u]
-            #_[com.hyperphor.way.draggable :as d]
+            [hyperphor.way.form :as form]
+            [hyperphor.way.web-utils :as wu]
+            [hyperphor.way.api :as api]
+            [hyperphor.multitool.core :as u]
+            #_[hyperphor.way.draggable :as d]
             [hyperphor.nlflame.way.draggable :as d]
             hyperphor.nlflame.pins
-            [com.hyperphor.way.ui.config :as config]
+            [hyperphor.way.ui.config :as config]
             )
   )
 

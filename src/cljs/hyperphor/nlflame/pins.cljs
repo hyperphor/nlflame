@@ -3,7 +3,7 @@
 
 (ns hyperphor.nlflame.pins
   (:require [re-frame.core :as rf]
-            [org.candelbio.multitool.core :as u]
+            [hyperphor.multitool.core :as u]
   ))
 
 

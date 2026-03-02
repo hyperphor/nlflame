@@ -1,8 +1,8 @@
 (ns hyperphor.nlflame.components.vega
   (:require [re-frame.core :as rf]
-            [com.hyperphor.way.vega :as v]
+            [hyperphor.way.vega :as v]
             [clojure.string :as str]
-            #_ [com.hyperphor.way.draggable :as d]
+            #_ [hyperphor.way.draggable :as d]
             [hyperphor.nlflame.way.draggable :as d]
             ))
 

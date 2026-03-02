@@ -1,6 +1,6 @@
 (ns hyperphor.nflame.components.kb
-  (:require [org.candelbio.multitool.core :as u]
-            [org.candelbio.multitool.cljcore :as ju]
+  (:require [hyperphor.multitool.core :as u]
+            [hyperphor.multitool.cljcore :as ju]
             [environ.core :as env]
             [clojure.data.json :as json]
             [clojure.string :as str]

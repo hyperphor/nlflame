@@ -1,15 +1,16 @@
 (ns hyperphor.nlflame.core
   (:require
-   [com.hyperphor.way.tabs :as tabs]
-   [com.hyperphor.way.ui.init :as init]
-   [com.hyperphor.way.flash :as flash]
-   [com.hyperphor.way.modal :as modal]
-   com.hyperphor.way.feeds
-   [com.hyperphor.way.ui.config :as config]
+   [hyperphor.way.tabs :as tabs]
+   [hyperphor.way.ui.init :as init]
+   [hyperphor.way.flash :as flash]
+   [hyperphor.way.modal :as modal]
+   hyperphor.way.feeds
+   [hyperphor.way.ui.config :as config]
    [re-frame.core :as rf]
-   [org.candelbio.multitool.browser :as browser]
+   [hyperphor.multitool.browser :as browser]
    [hyperphor.nlflame.main :as main]
-   [com.hyperphor.way.web-utils :as wu]
+   [hyperphor.nlflame.pimento :as pimento]
+   [hyperphor.way.web-utils :as wu]
    )) 
 
 (defn header
@@ -28,7 +29,7 @@
     "NLFlame is a tool for building natural-language interfaces to graph databases."]
    [:p "A product of Hyperphor, sponsored by the Parker Institute for Cancer Immunotherapy"]
    [:p
-    [:a {:href "https://github.com/hyperphor/nlflame"} "Source"]]
+    [:a {:href "https://github.hyperphor/nlflame"} "Source"]]
    ])
 
 (defn schema
@@ -57,6 +58,7 @@
      :main main/ui
      :about about
      :schema schema
+     :pimento pimento/ui
      )
     []]
    ])

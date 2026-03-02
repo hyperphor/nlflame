@@ -1,7 +1,7 @@
 (ns hyperphor.nlflame.components.grid
   (:require [re-frame.core :as rf]
-            [com.hyperphor.way.aggrid :as ag]
-            #_ [com.hyperphor.way.draggable :as d]
+            [hyperphor.way.aggrid :as ag]
+            #_ [hyperphor.way.draggable :as d]
             [hyperphor.nlflame.way.draggable :as d]
             ))
 

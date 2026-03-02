@@ -1,5 +1,5 @@
 (ns hyperphor.nlflame.components.nlquery
-  (:require [com.hyperphor.way.draggable :as d]
+  (:require [hyperphor.way.draggable :as d]
             ))
 
 (defn view

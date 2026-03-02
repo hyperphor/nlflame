@@ -7,7 +7,7 @@
    [hyperphor.nlflame.components.vega :as vega]
    [hyperphor.nlflame.components.kb :as kb]
    [hyperphor.nlflame.pins :as p]
-   [com.hyperphor.way.ui.config :as config]
+   [hyperphor.way.ui.config :as config]
    ))
 
 (defn ui
